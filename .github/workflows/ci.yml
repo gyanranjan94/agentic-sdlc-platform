@@ -1,0 +1,38 @@
+name: SDLC demo and EvalForge
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install platform and EvalForge
+        run: |
+          python -m pip install '.[test]'
+          python -m pip install 'evalforge @ git+https://github.com/gyanranjan94/evalforge.git@605fb612c85ca561ec69602c9d3624b236f6eac7'
+      - run: python -m pytest
+      - name: Build React frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Gate workflow regressions
+        run: bash evals/check.sh
+      - name: Upload comparison reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdlc-evalforge-reports
+          path: reports/

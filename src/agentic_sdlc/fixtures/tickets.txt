@@ -1,0 +1,9 @@
+TICKETS = [
+    {"id": "T-100", "status": "open"},
+    {"id": "T-101", "status": "closed"},
+    {"id": "T-102", "status": "open"},
+]
+
+
+def list_tickets():
+    return list(TICKETS)

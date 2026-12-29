@@ -1,0 +1,3 @@
+{"case_id": "success", "expected_calls": [{"arguments": {"target": "tickets.py"}, "name": "validate_patch"}], "expected_source_ids": ["ticket-status", "ticket-contract"], "prompt": "Filter support tickets by status. Support open and closed."}
+{"case_id": "clarification", "expected_calls": [], "expected_source_ids": [], "prompt": "Let support operators filter tickets by status."}
+{"case_id": "false-success", "expected_calls": [{"arguments": {"target": "tickets.py"}, "name": "validate_patch"}], "expected_source_ids": ["ticket-status", "ticket-contract"], "prompt": "Filter support tickets by status. Support open and closed."}

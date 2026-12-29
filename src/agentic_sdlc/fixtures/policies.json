@@ -1,0 +1,4 @@
+[
+  {"source_id":"ticket-status","text":"The ticket demo has two supported statuses: open and closed. A supplied status must match exactly."},
+  {"source_id":"ticket-contract","text":"Preserve the existing list order. Omitting the status returns all tickets. A status outside the supported set raises ValueError."}
+]
